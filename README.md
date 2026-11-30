@@ -1,4 +1,4 @@
-[![GameSpice Animation - GameSpice addon](docs/banner.png)](https://moddingcommunity.com/a/148-gs-animation)
+[![GameSpice Animation - GameSpice addon](https://raw.githubusercontent.com/gamespice-platform/animation/main/docs/banner.png)](https://moddingcommunity.com/a/148-gs-animation)
 
 Godot 4.7+ addon for animation: state machines declared as data, blend and layer rules, foot and aim IK targets, event notifies and one rig contract shared by players and NPCs. Part of the GameSpice addon family.
 
