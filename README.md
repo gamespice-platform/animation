@@ -4,12 +4,31 @@ Godot 4.7+ addon for animation: state machines declared as data, blend and layer
 
 A GameSpice addon, MIT licensed, built with Claude Code and covered by a headless self-test (`res://examples/animation_selftest.tscn`). The games in [Zee's Games](https://zeesgames.com) are built on the GameSpice addons and run on live servers, so the rigs this addon drives are in real play. The assets keep improving through Nightly.
 
-## Install
+## Install / Getting started
 
 1. Copy `addons/gs_animation/` and `addons/gs_core/` into your project.
 2. Enable the addon in *Project > Project Settings > Plugins*.
 
+```bash
+git clone https://github.com/gamespice-platform/animation
+cp -r animation/addons/gs_animation your-project/addons/   # then enable the plugin
+```
+
 It needs only GameSpice Core ([gs_core](https://github.com/gamespice-platform/core)).
+
+## What it does
+
+| Class | What it does |
+| --- | --- |
+| `GSAnimationAim` | Aim offset as a pure model: turns a look direction into clamped, smoothed yaw and pitch, and spreads it over a chain of bones so a spine bends as a whole. |
+| `GSAnimationBlend` | Blend and layer rules as pure functions over clip weights, so the same numbers drive an AnimationTree, a 2D sheet or a test. |
+| `GSAnimationConfig` | Every tunable of GameSpice Animation. |
+| `GSAnimationFoot` | en where the ground was found under a foot (a ray result the caller cast), it produces the IK target height, limited to `foot_max_reach` and smoothed, and how far the hips must drop so both feet reach. |
+| `GSAnimationGraph` | A state machine declared as data, validated once so a machine never meets a dangling state. |
+| `GSAnimationLocomotion` | Which locomotion state a character is in, as a pure function of how it is moving. |
+| `GSAnimationMachine` | Runs a [GSAnimationGraph]: one current state, the transition that leaves it, and the blend from the state it left. |
+| `GSAnimationNotifies` | Events pinned to a clip's normalised time (footstep, hit frame, reload done), fired once as playback passes them, loops included. |
+| `GSAnimationPlayerView` | Applies a [GSAnimationMachine] pose to an AnimationPlayer, and goes idle when nothing needs it. |
 
 ## Quick start
 
@@ -94,6 +113,10 @@ Every game in the collection vendors it:
 - [Look At Me](https://zeesgames.com/look-at-me)
 
 The whole collection is at [zeesgames.com](https://zeesgames.com).
+
+## Documentation
+
+- [`docs/ik.md`](docs/ik.md): Aim and foot targets.
 
 ## Status
 
